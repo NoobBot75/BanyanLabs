@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Banyan Labs — Independent Android studio crafting offline-first, bilingual exam preparation apps including O Level Prep and CCC Prep." />
+  <meta name="theme-color" content="#0b1110" />
+  <meta property="og:title" content="Banyan Labs — Offline-First Exam Prep Apps" />
+  <meta property="og:description" content="15,200+ bilingual MCQs for NIELIT O Level & CCC. Fully offline, privacy-first Android apps built by Banyan Labs." />
+  <meta property="og:type" content="website" />
+  <title>Banyan Labs — Independent Android Studio</title>
+
+  <!-- Inline SVG Favicon (No external icon file needed) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d211c'/%3E%3Cpath d='M32 12c-9 7-15 16-15 25a15 15 0 0 0 30 0c0-9-6-18-15-25z' fill='%2310b981' opacity='.9'/%3E%3Cpath d='M32 20v32M32 32l8-6M32 39l-8-6' stroke='%230b1110' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Playfair Display, Amiri, Tiro Devanagari Hindi, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <script>
+    // Prevent theme flash on load
+    (function () {
+      const saved = localStorage.getItem('banyan-theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEMING
+    ========================================= */
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Amiri', Georgia, serif;
+      --font-hindi: 'Tiro Devanagari Hindi', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #080d0c;
+      --bg-elevated: #0f1715;
+      --bg-card: rgba(16, 25, 22, 0.72);
+      --bg-card-solid: #101916;
+      --bg-glass: rgba(8, 13, 12, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(16, 185, 129, 0.35);
+      --text-primary: #f1f5f3;
+      --text-secondary: #a2b3ac;
+      --text-muted: #6e827a;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --gold: #d8b26e;
+      --gold-soft: rgba(216, 178, 110, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8f7f3;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-solid: #ffffff;
+      --bg-glass: rgba(248, 247, 243, 0.85);
+      --border-subtle: rgba(15, 30, 24, 0.09);
+      --border-strong: rgba(5, 150, 105, 0.38);
+      --text-primary: #111c18;
+      --text-secondary: #43564e;
+      --text-muted: #6f8179;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.11);
+      --accent-glow: rgba(5, 150, 105, 0.18);
+      --gold: #9a6e22;
+      --gold-soft: rgba(154, 110, 34, 0.11);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --shadow-card: 0 20px 50px -24px rgba(17, 28, 24, 0.12);
+    }
+
+    /* =========================================
+       2. RESET & BASE STYLES
+    ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+      transition: background-color var(--transition-med), color var(--transition-med);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hi {
+      font-family: var(--font-hindi);
+      font-size: 0.94em;
+      line-height: 1.75;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Ambient background layers */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: -3;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .ambient-orb.one {
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+
+    .ambient-orb.two {
+      bottom: -180px;
+      left: -140px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+      opacity: 0.14;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================
+       3. NAVIGATION
+    ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-med), border-color var(--transition-med);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #047857);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 17px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 22px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       4. BUTTONS & BADGES
+    ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 17px;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04150f;
+      box-shadow: 0 10px 28px -10px var(--accent-glow);
+    }
+
+    [data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 34px -10px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 15px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* =========================================
+       5. HERO SECTION
+    ========================================= */
+    .hero {
+      padding: 86px 0 64px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 6.2vw, 68px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 22px auto 20px;
+      max-width: 860px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(120deg, var(--accent), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: clamp(19px, 2.2vw, 22px);
+      color: var(--text-secondary);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 58px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* =========================================
+       6. SECTION HEADERS & REVEAL ANIMATION
+    ========================================= */
+    section.block {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      max-width: 500px;
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spotlight Hover Card Base */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================
+       7. APPS SHOWCASE
+    ========================================= */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .app-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .app-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .app-icon.olevel {
+      background: linear-gradient(135deg, #059669, #065f46);
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.5);
+    }
+
+    .app-icon.ccc {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.45);
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-chip.live {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status-chip.beta {
+      border-color: rgba(216, 178, 110, 0.4);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .app-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      margin: 14px 0 8px;
+    }
+
+    .app-desc {
+      color: var(--text-secondary);
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================
+       8. INTERACTIVE BENTO + LIVE MCQ DEMO
+    ========================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .bento-stack {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .mini-card {
+      padding: 24px;
+    }
+
+    .mini-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .mini-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card p {
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    /* Live Interactive Bilingual MCQ Widget */
+    .demo-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .demo-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lang-btn {
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #04150f;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .lang-btn.active {
+      color: #ffffff;
+    }
+
+    .demo-q {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.55;
+      min-height: 58px;
+    }
+
+    .demo-options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all var(--transition-fast);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      transform: translateX(3px);
+    }
+
+    .opt-btn .opt-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .demo-explanation {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .demo-explanation.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. LEGAL & PRIVACY HUB
+    ========================================= */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .legal-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .legal-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .legal-card p {
+      color: var(--text-secondary);
+      font-size: 17px;
+    }
+
+    .legal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .legal-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       10. FAQ ACCORDION
+    ========================================= */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color var(--transition-fast);
+    }
+
+    .faq-item.open {
+      border-color: var(--border-strong);
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform var(--transition-fast);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 22px 20px;
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+
+    /* =========================================
+       11. FOOTER
+    ========================================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px 0 40px;
+      margin-top: 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .disclaimer-box {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* =========================================
+       12. MODAL & TOAST
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 7, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-display);
+      font-size: 25px;
+    }
+
+    .module-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .module-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .module-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .module-item h4 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .module-item p {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      z-index: 400;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       13. RESPONSIVE BREAKPOINTS
+    ========================================= */
+    @media (max-width: 920px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .apps-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .legal-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+      .bento-stack { grid-template-columns: 1fr; }
+      .hero { padding: 58px 0 42px; }
+      section.block { padding: 52px 0; }
+      .app-card { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb one" aria-hidden="true"></div>
+  <div class="ambient-orb two" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3C7 8 4 13 4 17a8 8 0 0 0 16 0c0-4-3-9-8-14z"/>
+            <path d="M12 8v13"/>
+          </svg>
+        </span>
+        <span>Banyan Labs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#architecture">Offline Engine</a>
+        <a href="#legal">Legal &amp; Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#apps">Apps</a>
+      <a href="#architecture">Offline Engine &amp; Demo</a>
+      <a href="#legal">Legal &amp; Privacy Hub</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          Independent Android Studio &bull; Built in India
+        </div>
+
+        <h1>
+          Distraction-free learning,<br />
+          engineered <span class="gradient-text">offline-first.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Banyan Labs builds fast, privacy-respecting bilingual exam preparation apps for NIELIT students—zero logins, instant explanations, and deep study analytics right on your device.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#apps" class="btn btn-primary">
+            Explore Our Apps
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#legal" class="btn btn-secondary">
+            Privacy &amp; Legal Hub
+          </a>
+        </div>
+
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-value"><span class="counter" data-target="15200">0</span>+</div>
+            <div class="stat-label">Bilingual MCQs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value"><span class="counter" data-target="100">0</span>%</div>
+            <div class="stat-label">Offline Architecture</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value"><span class="counter" data-target="4">0</span></div>
+            <div class="stat-label">O Level Modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value"><span class="counter" data-target="0">0</span></div>
+            <div class="stat-label">Accounts Required</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPS SHOWCASE -->
+    <section class="block" id="apps">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">01 / Products</div>
+            <h2 class="section-title">Flagship Exam Prep Apps</h2>
+          </div>
+          <p class="section-desc">
+            Designed for rapid chapter revision, custom timed mock tests, and automatic mistake tracking in both Hindi and English.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- O Level Prep -->
+          <article class="spotlight-card app-card reveal">
+            <div>
+              <div class="app-top">
+                <div class="app-icon olevel">O</div>
+                <span class="status-chip beta">Closed Testing &bull; v1.0</span>
+              </div>
+              <h3 class="app-title">O Level Prep</h3>
+              <p class="app-desc">
+                Complete offline preparation for NIELIT O Level (R5 / R5.1) featuring <strong>12,000+ bilingual MCQs</strong>—over 3,000 structured questions across every single module (M1 through M4) with detailed explanations.
+              </p>
+              <div class="tag-row">
+                <span class="tag">12,000+ MCQs</span>
+                <span class="tag">M1–M4 R5.1</span>
+                <span class="tag">Hindi &amp; English</span>
+                <span class="tag">100% Offline</span>
+                <span class="tag">Dark Mode</span>
+              </div>
+            </div>
+
+            <div class="app-actions">
+              <button class="btn btn-primary btn-sm" id="openSyllabusBtn">
+                View 4-Module Syllabus
+              </button>
+              <a href="./olevel-privacy.html" class="btn btn-secondary btn-sm">
+                Privacy &amp; Terms
+              </a>
+            </div>
+          </article>
+
+          <!-- CCC Prep -->
+          <article class="spotlight-card app-card reveal">
+            <div>
+              <div class="app-top">
+                <div class="app-icon ccc">C</div>
+                <span class="status-chip live">Live on Google Play</span>
+              </div>
+              <h3 class="app-title">CCC Prep</h3>
+              <p class="app-desc">
+                Comprehensive offline practice suite for the Course on Computer Concepts (CCC) exam with <strong>3,200+ bilingual MCQs</strong>, chapter-wise drills, customizable mock tests, error review, and study streaks.
+              </p>
+              <div class="tag-row">
+                <span class="tag">3,200+ MCQs</span>
+                <span class="tag">Custom Tests</span>
+                <span class="tag">Error Review</span>
+                <span class="tag">Bookmarks</span>
+                <span class="tag">Analytics</span>
+              </div>
+            </div>
+
+            <div class="app-actions">
+              <!-- Replace # with your exact Google Play Store URL for CCC Prep -->
+              <a href="https://play.google.com/store/apps/details?id=dev.banyanlabs.ccc" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Get on Google Play
+              </a>
+              <a href="#legal" class="btn btn-secondary btn-sm">
+                Legal &amp; Support
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE & LIVE DEMO -->
+    <section class="block" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">02 / Engineering</div>
+            <h2 class="section-title">Why Offline-First Matters</h2>
+          </div>
+          <p class="section-desc">
+            Try a live sample question on the right—toggle between English and Hindi just like inside our Android apps.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-stack">
+            <div class="spotlight-card mini-card reveal">
+              <div class="mini-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+              <h3>Zero-Latency Study</h3>
+              <p>Every question bank, explanation, and bookmark lives locally—study on the metro, in hostels, or with zero mobile data.</p>
+            </div>
+
+            <div class="spotlight-card mini-card reveal">
+              <div class="mini-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>Privacy by Design</h3>
+              <p>No sign-ups, no phone numbers, and no external data harvesting. Your progress stays strictly on your own device.</p>
+            </div>
+
+            <div class="spotlight-card mini-card reveal">
+              <div class="mini-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              </div>
+              <h3>Error Review Loop</h3>
+              <p>Incorrect answers are automatically isolated so you spend revision time fixing weak spots instead of re-reading easy topics.</p>
+            </div>
+
+            <div class="spotlight-card mini-card reveal">
+              <div class="mini-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3>Google Play Billing</h3>
+              <p>Optional Pro upgrades and purchase restorations are handled 100% securely through Google Play's native billing infrastructure.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Live Bilingual Quiz Preview -->
+          <div class="spotlight-card demo-card reveal" aria-live="polite">
+            <div class="demo-header">
+              <span class="mono" style="font-size:12px; color:var(--accent);" id="demoTag">M3-R5.1 &bull; PYTHON</span>
+              <div class="lang-toggle" role="group" aria-label="Question language">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="hi">हिंदी</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="demo-q" id="demoQuestion"></p>
+              <div class="demo-options" id="demoOptions" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="demo-explanation" id="demoExplanation"></div>
+
+            <div class="demo-footer">
+              <span id="demoCounter">Sample 1 / 2</span>
+              <button class="legal-link" id="nextDemoBtn">Next Question &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL & PRIVACY HUB -->
+    <section class="block" id="legal">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">03 / Transparency</div>
+            <h2 class="section-title">Legal, Privacy &amp; Support</h2>
+          </div>
+          <p class="section-desc">
+            Direct links to our Google Play compliance documents, refund guidelines, and developer support channel.
+          </p>
+        </div>
+
+        <div class="legal-grid">
+          <div class="spotlight-card legal-card reveal">
+            <div>
+              <h3>O Level Prep Legal</h3>
+              <p>Complete Privacy Policy, Terms &amp; Conditions, and Google Play Billing Refund Policy for O Level Prep.</p>
+            </div>
+            <a href="./olevel-privacy.html" class="legal-link">Open Policy Document &rarr;</a>
+          </div>
+
+          <div class="spotlight-card legal-card reveal">
+            <div>
+              <h3>Refunds &amp; Billing</h3>
+              <p>All Pro Upgrade purchases are managed securely by Google Play. Manage orders directly via play.google.com.</p>
+            </div>
+            <a href="./olevel-privacy.html#refund-policy" class="legal-link">How to Request a Refund &rarr;</a>
+          </div>
+
+          <div class="spotlight-card legal-card reveal">
+            <div>
+              <h3>Developer Contact</h3>
+              <p>Found a typo in an MCQ or need help restoring a purchase? Reach our studio directly via email.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <a href="mailto:BanyanLabs.dev@gmail.com" class="legal-link">BanyanLabs.dev@gmail.com</a>
+              <button class="btn btn-secondary btn-sm" id="copyEmailBtn" style="padding:5px 12px; font-size:13px;">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-eyebrow">04 / Questions</div>
+            <h2 class="section-title">Frequently Asked</h2>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Do Banyan Labs apps work completely without internet?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes. Once installed, all practice questions, explanations, bookmarks, error logs, and custom mock tests run 100% locally on your Android device. Internet is only required if you choose to purchase or restore a Pro Upgrade through Google Play.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>What happens to my test history if I uninstall the app?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Because we do not collect or sync personal data to any external server, clearing app storage or uninstalling permanently deletes local test history and bookmarks. However, any Google Play Pro Upgrade remains linked to your Google account and can be restored anytime.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Is Banyan Labs officially affiliated with NIELIT?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                No. Banyan Labs is an independent educational software studio. Our apps are unofficial practice tools aligned with public syllabi; for official exam notifications and registrations, always visit nielit.gov.in.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:8px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3C7 8 4 13 4 17a8 8 0 0 0 16 0c0-4-3-9-8-14z"/>
+                <path d="M12 8v13"/>
+              </svg>
+            </span>
+            <span>Banyan Labs</span>
+          </a>
+          <p style="color:var(--text-secondary); max-width:380px; font-size:17px;">
+            Crafting focused, offline-first educational software for students across India.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:20px; flex-wrap:wrap; font-size:17px; color:var(--text-secondary);">
+          <a href="#apps">Apps</a>
+          <a href="./olevel-privacy.html">Privacy Policy</a>
+          <a href="./olevel-privacy.html#terms">Terms</a>
+          <a href="mailto:BanyanLabs.dev@gmail.com">Contact</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Independent Developer Disclaimer:</strong> Banyan Labs is an independent software studio and is not affiliated with, endorsed by, or officially connected to NIELIT or any government body. All study materials are provided solely for educational self-practice.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Banyan Labs. All rights reserved.</span>
+        <a href="#top" class="mono" style="font-size:12px; color:var(--accent);">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- O LEVEL SYLLABUS MODAL -->
+  <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">O Level Prep — 4-Module Syllabus</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="module-list">
+        <div class="module-item">
+          <div class="module-code">M1-R5.1 &bull; 3,000+ BILINGUAL MCQs</div>
+          <h4>IT Tools and Network Basics</h4>
+          <p>Computer fundamentals, OS, LibreOffice Writer, Calc &amp; Impress, Internet, e-Governance, Digital Finance, and Cyber Security.</p>
+        </div>
+        <div class="module-item">
+          <div class="module-code">M2-R5.1 &bull; 3,000+ BILINGUAL MCQs</div>
+          <h4>Web Designing and Publishing</h4>
+          <p>HTML5, CSS3, CSS Frameworks, JavaScript fundamentals, Photo Editing, and Web Publishing workflows.</p>
+        </div>
+        <div class="module-item">
+          <div class="module-code">M3-R5.1 &bull; 3,000+ BILINGUAL MCQs</div>
+          <h4>Programming through Python</h4>
+          <p>Algorithms, Flowcharts, Data Types, Control Flow, Functions, File Handling, Modules, and NumPy basics.</p>
+        </div>
+        <div class="module-item">
+          <div class="module-code">M4-R5.1 &bull; 3,000+ BILINGUAL MCQs</div>
+          <h4>Internet of Things &amp; Applications</h4>
+          <p>IoT Architecture, Sensors, Actuators, Microcontrollers, Arduino C, IoT Security, and Future Skills.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================
+       1. THEME TOGGLE
+    ========================================= */
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function syncThemeIcons() {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      iconSun.style.display = isDark ? 'block' : 'none';
+      iconMoon.style.display = isDark ? 'none' : 'block';
+    }
+    syncThemeIcons();
+
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('banyan-theme', next);
+      syncThemeIcons();
+    });
+
+    /* =========================================
+       2. MOBILE NAV DRAWER & SCROLL PROGRESS
+    ========================================= */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const progressEl = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrolled = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressEl.style.width = height > 0 ? `${(scrolled / height) * 100}%` : '0%';
+    }, { passive: true });
+
+    /* =========================================
+       3. SPOTLIGHT POINTER TRACKING
+    ========================================= */
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    /* =========================================
+       4. SCROLL REVEAL & ANIMATED COUNTERS
+    ========================================= */
+    function animateCounter(el) {
+      const target = Number(el.dataset.target);
+      if (target === 0) { el.textContent = '0'; return; }
+      const duration = 1200;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target).toLocaleString('en-IN');
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target.toLocaleString('en-IN');
+      }
+      requestAnimationFrame(step);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.counter').forEach(c => {
+          if (!c.dataset.done) {
+            c.dataset.done = '1';
+            animateCounter(c);
+          }
+        });
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* =========================================
+       5. INTERACTIVE BILINGUAL MCQ DEMO
+    ========================================= */
+    const sampleMCQs = [
+      {
+        tag: 'M3-R5.1 • PYTHON',
+        en: {
+          q: 'Which data type in Python is immutable and preserves insertion order?',
+          opts: ['List', 'Tuple', 'Set', 'Dictionary'],
+          exp: 'A Tuple is ordered and immutable—once created, its elements cannot be modified.'
+        },
+        hi: {
+          q: 'Python में कौन सा डेटा प्रकार अपरिवर्तनीय (immutable) होता है और क्रम (order) बनाए रखता है?',
+          opts: ['List (लिस्ट)', 'Tuple (टपल)', 'Set (सेट)', 'Dictionary (डिक्शनरी)'],
+          exp: 'Tuple क्रमबद्ध (ordered) और अपरिवर्तनीय (immutable) होता है—बनने के बाद इसके मान बदले नहीं जा सकते।'
+        },
+        answer: 1
+      },
+      {
+        tag: 'M1-R5.1 • LIBREOFFICE CALC',
+        en: {
+          q: 'Which shortcut key opens the Format Cells dialog in LibreOffice Calc?',
+          opts: ['Ctrl + 1', 'Ctrl + Shift + F', 'Alt + Enter', 'F2'],
+          exp: 'Pressing Ctrl + 1 opens the Format Cells dialog box directly in LibreOffice Calc.'
+        },
+        hi: {
+          q: 'LibreOffice Calc में "Format Cells" डायलॉग बॉक्स खोलने की शॉर्टकट कुंजी कौन सी है?',
+          opts: ['Ctrl + 1', 'Ctrl + Shift + F', 'Alt + Enter', 'F2'],
+          exp: 'LibreOffice Calc में Ctrl + 1 दबाने पर सीधे Format Cells डायलॉग बॉक्स खुलता है।'
+        },
+        answer: 0
+      }
+    ];
+
+    let demoIdx = 0;
+    let demoLang = 'en';
+    let answered = false;
+
+    const demoTag = document.getElementById('demoTag');
+    const demoQ = document.getElementById('demoQuestion');
+    const demoOpts = document.getElementById('demoOptions');
+    const demoExp = document.getElementById('demoExplanation');
+    const demoCounter = document.getElementById('demoCounter');
+
+    function renderDemo() {
+      const item = sampleMCQs[demoIdx];
+      const copy = item[demoLang];
+      const letters = ['A', 'B', 'C', 'D'];
+      answered = false;
+
+      demoTag.textContent = item.tag;
+      demoQ.textContent = copy.q;
+      demoQ.className = demoLang === 'hi' ? 'demo-q hi' : 'demo-q';
+      demoExp.textContent = copy.exp;
+      demoExp.className = demoLang === 'hi' ? 'demo-explanation hi' : 'demo-explanation';
+      demoCounter.textContent = `Sample ${demoIdx + 1} / ${sampleMCQs.length}`;
+
+      demoOpts.innerHTML = '';
+      copy.opts.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.className = demoLang === 'hi' ? 'opt-btn hi' : 'opt-btn';
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${label}</span>`;
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const allBtns = demoOpts.querySelectorAll('.opt-btn');
+          allBtns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add('correct');
+          });
+          if (idx !== item.answer) btn.classList.add('wrong');
+          demoExp.classList.add('show');
+        });
+        demoOpts.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        demoLang = btn.dataset.lang;
+        renderDemo();
+      });
+    });
+
+    document.getElementById('nextDemoBtn').addEventListener('click', () => {
+      demoIdx = (demoIdx + 1) % sampleMCQs.length;
+      renderDemo();
+    });
+    renderDemo();
+
+    /* =========================================
+       6. FAQ ACCORDION
+    ========================================= */
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const body = item.querySelector('.faq-a');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          body.style.maxHeight = `${body.scrollHeight}px`;
+        }
+      });
+    });
+
+    /* =========================================
+       7. SYLLABUS MODAL & COPY EMAIL TOAST
+    ========================================= */
+    const modal = document.getElementById('syllabusModal');
+    const openModal = () => modal.classList.add('open');
+    const closeModal = () => modal.classList.remove('open');
+
+    document.getElementById('openSyllabusBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      const email = 'BanyanLabs.dev@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Copied: BanyanLabs.dev@gmail.com');
+      } catch {
+        showToast(email);
+      }
+    });
+
+    /* =========================================
+       8. LIGHTWEIGHT CONSTELLATION CANVAS
+    ========================================= */
+    (function initCanvas() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, nodes;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = width < 700 ? 22 : 44;
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.8
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        const dotColor = isDark ? 'rgba(16, 185, 129, 0.42)' : 'rgba(5, 150, 105, 0.28)';
+        const lineBase = isDark ? '16, 185, 129' : '5, 150, 105';
+        const maxDist = width < 700 ? 110 : 145;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * (isDark ? 0.14 : 0.1);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${lineBase}, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+  </script>
+</body>
+</html>
